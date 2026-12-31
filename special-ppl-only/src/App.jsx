@@ -2,12 +2,37 @@ import { useState, useEffect } from "react";
 import confetti from "canvas-confetti";
 import friendsLookup from "./friends";
 
-const POLAROID_ROTATIONS = [
-  "-rotate-2",
-  "rotate-1",
-  "-rotate-1",
-  "rotate-2",
-];
+const POLAROID_ROTATIONS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
+const TAPE_STYLES = ["tape-pink", "tape-mint", "tape-butter"];
+const CONFETTI_COLORS = ["#f472b6", "#fde047", "#34d399", "#c084fc", "#fb7185"];
+
+function BackgroundDoodles() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 overflow-hidden select-none"
+    >
+      <span className="absolute top-[12%] left-[10%] text-xl text-[#f9a8d4] animate-twinkle">
+        ✦
+      </span>
+      <span className="absolute top-[18%] right-[14%] text-lg text-[#fde047] animate-twinkle-slow">
+        ★
+      </span>
+      <span className="absolute bottom-[16%] left-[14%] text-lg text-[#6ee7b7] animate-twinkle-slow">
+        ✧
+      </span>
+      <span className="absolute bottom-[12%] right-[12%] text-2xl text-[#f9a8d4] animate-twinkle">
+        ✦
+      </span>
+      <span className="absolute top-[52%] left-[6%] text-sm text-[#fde047]/60 animate-twinkle">
+        •
+      </span>
+      <span className="absolute top-[44%] right-[7%] text-sm text-[#6ee7b7]/60 animate-twinkle-slow">
+        •
+      </span>
+    </div>
+  );
+}
 
 export default function App() {
   const [nameInput, setNameInput] = useState("");
@@ -23,6 +48,7 @@ export default function App() {
       particleCount: 70,
       spread: 65,
       origin: { y: 0.6 },
+      colors: CONFETTI_COLORS,
       disableForReducedMotion: true,
     });
 
@@ -32,6 +58,7 @@ export default function App() {
         angle: 60,
         spread: 55,
         origin: { x: 0, y: 0.65 },
+        colors: CONFETTI_COLORS,
         disableForReducedMotion: true,
       });
       confetti({
@@ -39,6 +66,7 @@ export default function App() {
         angle: 120,
         spread: 55,
         origin: { x: 1, y: 0.65 },
+        colors: CONFETTI_COLORS,
         disableForReducedMotion: true,
       });
     }, 300);
@@ -56,27 +84,27 @@ export default function App() {
   }, [activePhoto]);
 
   const handleSubmit = (e) => {
-  e.preventDefault();
-  const cleaned = nameInput.trim().toLowerCase().replace(/\s+/g, " ");
+    e.preventDefault();
+    const cleaned = nameInput.trim().toLowerCase().replace(/\s+/g, " ");
 
-  if (!cleaned) {
-    setError("Type your name first!");
-    return;
-  }
+    if (!cleaned) {
+      setError("Type your name first!");
+      return;
+    }
 
-  const match = friendsLookup[cleaned];
-  if (match) {
-    setError("");
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setCurrentFriend(match);
-      setIsTransitioning(false);
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }, 300);
-  } else {
-    setError("Couldn't find that name. Who are you bro ._.");
-  }
-};
+    const match = friendsLookup[cleaned];
+    if (match) {
+      setError("");
+      setIsTransitioning(true);
+      setTimeout(() => {
+        setCurrentFriend(match);
+        setIsTransitioning(false);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }, 300);
+    } else {
+      setError("Couldn't find that name. Try your first name or nickname!");
+    }
+  };
 
   const handleBack = () => {
     setCurrentFriend(null);
@@ -87,23 +115,34 @@ export default function App() {
 
   const getImageUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
 
+  // Landing screen
   if (!currentFriend) {
     return (
-     <main className="min-h-dvh flex items-center justify-center px-4 py-10 bg-new-year">
+      <main className="relative min-h-dvh flex items-center justify-center px-5 py-10 bg-kraft-dark overflow-hidden">
+        <BackgroundDoodles />
         <div
-          className={`w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900/80 backdrop-blur-sm p-6 sm:p-8 shadow-2xl transition-all duration-300 ${
+          className={`relative z-10 w-full max-w-md rounded-2xl border-2 border-[#f3ece1]/20 bg-[#211d27] p-7 sm:p-9 shadow-[6px_6px_0px_#0b090e] transition-all duration-300 ${
             isTransitioning ? "opacity-0 scale-95" : "opacity-100 scale-100"
           }`}
         >
-          <p className="text-xs uppercase tracking-[0.2em] text-amber-300/90 text-center mb-2">
-            New Year 2027
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-center text-white mb-2">
-            Hey there!
-          </h1>
-          <p className="text-sm text-zinc-400 text-center mb-6">
-            Enter your name to open your personal page.
-          </p>
+          <div className="absolute -top-3.5 -left-5 w-20 h-6 -rotate-12 tape-pink shadow-xs" />
+          <div className="absolute -bottom-3.5 -right-5 w-20 h-6 rotate-12 tape-mint shadow-xs" />
+
+          <span className="absolute -top-4 right-5 bg-[#f9a8d4] border-2 border-[#16131a] text-[#16131a] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rotate-3 rounded-md shadow-[2px_2px_0px_#0b090e]">
+            ★ Special Friend
+          </span>
+
+          <div className="text-center mb-6">
+            <p className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#6ee7b7] mb-2">
+              • New Year 2027 •
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#f3ece1] tracking-tight">
+              Hey there! 💌
+            </h1>
+            <p className="text-sm text-[#b7adc4] font-medium mt-1.5">
+              Enter your name to open your personal page.
+            </p>
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <input
@@ -115,18 +154,20 @@ export default function App() {
               }}
               placeholder="Your first name or nickname..."
               autoComplete="off"
-              className="w-full rounded-xl border border-white/15 bg-zinc-950/90 px-4 py-3 text-base text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
+              className="w-full rounded-xl border-2 border-[#f3ece1]/20 bg-[#16131a] px-4 py-3 text-base text-[#f3ece1] placeholder:text-[#7c728a] focus:border-[#f9a8d4] focus:outline-none transition-colors"
             />
 
             {error && (
-              <p className="text-sm text-rose-400 text-center">{error}</p>
+              <p className="text-sm text-[#fda4af] font-semibold text-center">
+                ✏️ {error}
+              </p>
             )}
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-amber-400 py-3 text-base font-semibold text-zinc-950 transition active:scale-[0.98] hover:bg-amber-300 cursor-pointer"
+              className="w-full rounded-xl bg-[#f9a8d4] border-2 border-[#0b090e] py-3.5 text-base font-extrabold text-[#16131a] shadow-[3px_3px_0px_#0b090e] transition-all duration-150 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none hover:bg-[#fbcfe8] cursor-pointer"
             >
-              Open My Note
+              Open My Note! ✏️
             </button>
           </form>
         </div>
@@ -134,41 +175,78 @@ export default function App() {
     );
   }
 
+  // Friend page
   return (
-    <main className="min-h-dvh bg-linear-to-b from-zinc-950 via-slate-950 to-zinc-950 px-4 py-8 sm:py-12">
-      <div className="mx-auto max-w-3xl animate-fade-up">
-        <div className="mb-8 flex items-center justify-between">
+    <main className="relative min-h-dvh bg-kraft-dark px-4 py-8 sm:py-12 overflow-x-hidden">
+      <BackgroundDoodles />
+      <div className="relative z-10 mx-auto max-w-3xl animate-fade-up">
+        <div className="mb-8 flex items-center justify-between gap-3">
           <button
             onClick={handleBack}
-            className="rounded-full border border-white/15 bg-zinc-900/75 backdrop-blur-xs px-4 py-1.5 text-sm text-zinc-200 transition hover:bg-zinc-800 cursor-pointer"
+            className="rounded-xl border-2 border-[#f3ece1]/20 bg-[#211d27] px-4 py-1.5 text-sm font-bold text-[#f3ece1] shadow-[3px_3px_0px_#0b090e] transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none hover:border-[#f9a8d4] cursor-pointer"
           >
             ← Back
           </button>
-          <span className="text-xs uppercase tracking-widest text-amber-300/80">
-            For {currentFriend.displayName}
+          <span className="rounded-full border-2 border-[#0b090e] bg-[#6ee7b7] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#16131a] shadow-[2px_2px_0px_#0b090e] -rotate-1">
+            For {currentFriend.displayName} ★
           </span>
         </div>
 
-        <header className="text-center mb-10">
-          <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+        <header className="text-center mb-12">
+          <p className="inline-block font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#f9a8d4] bg-[#f9a8d4]/10 border border-[#f9a8d4]/30 rounded-full px-3 py-1 mb-3">
+            Memory Box • 2027
+          </p>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#f3ece1] tracking-tight">
             {currentFriend.title}
           </h1>
         </header>
 
+        {/* 1. Main Letter Card */}
+        <section className="relative mb-12 rounded-2xl border-2 border-[#f3ece1]/20 bg-notebook-dark p-6 sm:p-10 shadow-[6px_6px_0px_#0b090e]">
+          <div className="absolute -top-3.5 left-6 w-20 h-6 -rotate-6 tape-butter shadow-xs" />
+          <div className="absolute -top-3.5 right-6 w-20 h-6 rotate-6 tape-pink shadow-xs" />
+
+          <div className="mb-4 flex items-center justify-between border-b-2 border-dashed border-[#f3ece1]/15 pb-3">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#f9a8d4]">
+              A Note For You 💌
+            </span>
+            <span className="font-mono text-xs font-bold text-[#9c91ab]">
+              HNY 2027
+            </span>
+          </div>
+
+          <div className="text-base sm:text-lg leading-[32px] text-[#f3ece1] font-medium whitespace-pre-line">
+            {currentFriend.message}
+          </div>
+        </section>
+
+        {/* 2. Smaller Polaroid Gallery */}
         {currentFriend.photos?.length > 0 && (
-          <section className="mb-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 px-2">
+          <section className="pb-6">
+            <div className="mb-6 flex items-center justify-center gap-3">
+              <span className="h-px w-10 bg-[#f3ece1]/15" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#6ee7b7]">
+                Snapshots 📸
+              </span>
+              <span className="h-px w-10 bg-[#f3ece1]/15" />
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-6 px-2">
               {currentFriend.photos.map((photo, index) => {
                 const rotation =
                   POLAROID_ROTATIONS[index % POLAROID_ROTATIONS.length];
+                const tape = TAPE_STYLES[index % TAPE_STYLES.length];
                 return (
                   <button
                     key={photo.src}
                     type="button"
                     onClick={() => setActivePhoto(photo)}
-                    className={`group text-left bg-zinc-100 p-2.5 pb-5 rounded-sm shadow-xl transition-transform duration-200 hover:scale-[1.03] hover:rotate-0 focus:outline-none cursor-pointer ${rotation}`}
+                    className={`relative w-[calc(50%-8px)] max-w-[165px] sm:w-44 group text-left bg-[#e8dfd1] p-2 pb-3.5 rounded-sm border-2 border-[#0b090e] shadow-[4px_4px_0px_#0b090e] transition-transform duration-200 hover:scale-[1.04] hover:rotate-0 focus:outline-none cursor-pointer ${rotation}`}
                   >
-                    <div className="aspect-4/5 w-full overflow-hidden bg-zinc-200">
+                    <div
+                      className={`absolute -top-2.5 left-1/2 -translate-x-1/2 w-12 h-4 shadow-xs ${tape}`}
+                    />
+                    <div className="aspect-4/5 w-full overflow-hidden bg-[#d6cbb9] border border-black/15">
                       <img
                         src={getImageUrl(photo.src)}
                         alt={photo.caption || currentFriend.displayName}
@@ -177,7 +255,7 @@ export default function App() {
                       />
                     </div>
                     {photo.caption && (
-                      <p className="mt-3 text-center text-sm font-medium text-zinc-800 px-1">
+                      <p className="mt-2 text-center text-xs font-bold leading-snug text-[#1e1a24] px-0.5">
                         {photo.caption}
                       </p>
                     )}
@@ -187,38 +265,32 @@ export default function App() {
             </div>
           </section>
         )}
-
-        <section className="rounded-2xl border border-white/10 bg-zinc-900/85 backdrop-blur-xs p-6 sm:p-8 shadow-xl">
-          <div className="space-y-4 text-base sm:text-lg leading-relaxed text-zinc-200 whitespace-pre-line">
-            {currentFriend.message}
-          </div>
-        </section>
       </div>
 
       {activePhoto && (
         <div
           onClick={() => setActivePhoto(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-2xl w-full flex flex-col items-center"
+            className="relative max-w-xl w-full bg-[#211d27] border-2 border-[#f3ece1]/25 p-3 sm:p-4 rounded-xl shadow-[8px_8px_0px_#0b090e] flex flex-col items-center"
           >
             <button
               type="button"
               onClick={() => setActivePhoto(null)}
               aria-label="Close photo"
-              className="self-end mb-3 rounded-full bg-zinc-900/90 border border-white/20 px-3.5 py-1.5 text-sm text-white hover:bg-zinc-800 cursor-pointer"
+              className="self-end mb-2 rounded-lg border-2 border-[#0b090e] bg-[#f9a8d4] px-3 py-1 text-xs font-extrabold text-[#16131a] hover:bg-[#fbcfe8] cursor-pointer"
             >
               Close ✕
             </button>
             <img
               src={getImageUrl(activePhoto.src)}
               alt={activePhoto.caption || "Full view"}
-              className="max-h-[75dvh] w-auto rounded-lg object-contain shadow-2xl"
+              className="max-h-[70dvh] w-auto rounded-md border border-white/10 object-contain"
             />
             {activePhoto.caption && (
-              <p className="mt-3 text-center text-sm sm:text-base text-zinc-200">
+              <p className="mt-3 text-center text-sm sm:text-base font-bold text-[#f3ece1]">
                 {activePhoto.caption}
               </p>
             )}
