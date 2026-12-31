@@ -36,20 +36,46 @@ You’re still my favourite sister and friend btw hehehe 🤭😝
     ],
   },
   {
-    displayName: "Riya",
-    nicknames: ["riya", "riyu"],
-    title: "Happy New Year, Riya!",
-    message: `Thank you for always being there and bringing the best energy everywhere you go.
-
-Wishing you the absolute best year ahead—you deserve every bit of it.`,
+    displayName: "Prachi",
+    nicknames: ["prachi", "prachii", "gurpreet", "gurpreet kaur", "prachi asniawala"],
+    title: "Happy New Year, Prachi!",
+    message: `Happy New Year Prachi! 🥳💃🎉 
+Wishing you the most incredible year ahead filled with endless good vibes, non-stop laughter, and pure happiness! 
+Thank you soooooooooo much for always being such a supportive, sweet, and genuine friend throughout 2026. Having you around makes everything so much brighter and lighter, and I couldn't be more thankful to have you in my life going into 2027. 
+Let's make even more unforgettable memories, have more fun hangouts, and share countless laughs together this year! 🫂✨ We definitely need to plan a food hang and go out for tasty treats super soon, no excuses! 😋😋😋
+`,
     photos: [
       {
-        src: "images/riya-1.jpg",
-        caption: "Best day of the year",
+        src: "images/pra-1.jpg",
+        caption: "Studying on the same brain cell loll",
       },
       {
-        src: "images/riya-2.jpg",
-        caption: "Good vibes only",
+        src: "images/pra-2.jpg",
+        caption: "Slayyyyy💅💅💅💅💅",
+      },
+    ],
+  },
+  {
+    displayName: "Khwahish",
+    nicknames: ["khwahish","khushi","aarzu","aarzu qureshi", "khwahish bharadwaj"],
+    title: "Happy New Year, Khwahish!",
+    message: `Happy New Year Khwahish! 🥳🎉✨ 
+I honestly don't know what I would have done without you in 2026 yaarrr... Thank you soooooooo muchhhhh for always listening to my endless rants, giving the absolute best advice, and staying by my side through all the crazy moments! 🫂🫂🫂
+You bring so much positivity, sanity, and fun into my life, and I'm beyond grateful for our deep, genuine friendship. All our late-night talks, venting sessions, and shared laughs mean the absolute world to me, and you're truly irreplaceable. 
+I hope 2027 brings you all the immense happiness, endless success, peace, and amazing things you deserve. Stay awesome and wonderful as always, and let's conquer this upcoming year together! 🫂💖✨
+`,
+    photos: [
+      {
+        src: "images/khw-1.jpg",
+        caption: "Studying with 1 same brain cell and still managing to get good grades 😭",
+      },
+      {
+        src: "images/khw-2.jpg",
+        caption: "Princessssss✨✨✨",
+      },
+      {
+        src: "images/khw-3.jpg",
+        caption: "Pookie uss✨😂",
       },
     ],
   },
