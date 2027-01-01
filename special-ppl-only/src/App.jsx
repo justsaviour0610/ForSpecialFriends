@@ -34,12 +34,53 @@ function BackgroundDoodles() {
   );
 }
 
+function formatMessage(text) {
+  if (!text) return null;
+
+  return text
+    .split(/(\*\*\*[^*\n]+\*\*\*|\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g)
+    .map((part, index) => {
+      if (part.startsWith("***") && part.endsWith("***") && part.length > 6) {
+        return (
+          <strong key={index} className="font-extrabold">
+            <em className="italic">{part.slice(3, -3)}</em>
+          </strong>
+        );
+      }
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        return (
+          <strong key={index} className="font-extrabold">
+            {part.slice(2, -2)}
+          </strong>
+        );
+      }
+      if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+        return (
+          <em key={index} className="italic">
+            {part.slice(1, -1)}
+          </em>
+        );
+      }
+      return part;
+    });
+}
+
 export default function App() {
   const [nameInput, setNameInput] = useState("");
   const [currentFriend, setCurrentFriend] = useState(null);
   const [error, setError] = useState("");
   const [activePhoto, setActivePhoto] = useState(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isClosingPhoto, setIsClosingPhoto] = useState(false);
+
+const closePhoto = () => {
+  if (isClosingPhoto) return;
+  setIsClosingPhoto(true);
+  setTimeout(() => {
+    setActivePhoto(null);
+    setIsClosingPhoto(false);
+  }, 180);
+};
 
   useEffect(() => {
     if (!currentFriend) return;
@@ -77,11 +118,11 @@ export default function App() {
   useEffect(() => {
     if (!activePhoto) return;
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") setActivePhoto(null);
+      if (e.key === "Escape") closePhoto();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activePhoto]);
+  }, [activePhoto, isClosingPhoto]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -111,6 +152,7 @@ export default function App() {
     setNameInput("");
     setError("");
     setActivePhoto(null);
+    setIsClosingPhoto(false);
   };
 
   const getImageUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
@@ -136,7 +178,7 @@ export default function App() {
             <p className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#6ee7b7] mb-2">
               • New Year 2027 •
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#f3ece1] tracking-tight">
+            <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#f3ece1] tracking-tight">
               Hey there! 💌
             </h1>
             <p className="text-sm text-[#b7adc4] font-medium mt-1.5">
@@ -196,7 +238,7 @@ export default function App() {
           <p className="inline-block font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#f9a8d4] bg-[#f9a8d4]/10 border border-[#f9a8d4]/30 rounded-full px-3 py-1 mb-3">
             Memory Box • 2027
           </p>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#f3ece1] tracking-tight">
+          <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#ffffff] tracking-tight leading-tight">
             {currentFriend.title}
           </h1>
         </header>
@@ -215,8 +257,8 @@ export default function App() {
             </span>
           </div>
 
-          <div className="text-base sm:text-lg leading-[32px] text-[#f3ece1] font-medium whitespace-pre-line">
-            {currentFriend.message}
+          <div className="text-base sm:text-lg leading-[32px] text-[#f3ece1] font-normal whitespace-pre-line">
+            {formatMessage(currentFriend.message)}
           </div>
         </section>
 
@@ -255,7 +297,7 @@ export default function App() {
                       />
                     </div>
                     {photo.caption && (
-                      <p className="mt-2 text-center text-xs font-bold leading-snug text-[#1e1a24] px-0.5">
+                      <p className="mt-2 font-hand text-l font-bold leading-tight text-center text-[#1e1a24] px-0.5">
                         {photo.caption}
                       </p>
                     )}
@@ -269,16 +311,22 @@ export default function App() {
 
       {activePhoto && (
         <div
-          onClick={() => setActivePhoto(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
+          onClick={closePhoto}
+          className={`fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 ${
+            isClosingPhoto
+              ? "animate-backdrop-out pointer-events-none"
+              : "animate-backdrop-in"
+          }`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-xl w-full bg-[#211d27] border-2 border-[#f3ece1]/25 p-3 sm:p-4 rounded-xl shadow-[8px_8px_0px_#0b090e] flex flex-col items-center"
+            className={`relative max-w-xl w-full bg-[#211d27] border-2 border-[#f3ece1]/25 p-3 sm:p-4 rounded-xl shadow-[8px_8px_0px_#0b090e] flex flex-col items-center ${
+              isClosingPhoto ? "animate-polaroid-out" : "animate-polaroid-in"
+            }`}
           >
             <button
               type="button"
-              onClick={() => setActivePhoto(null)}
+              onClick={closePhoto}
               aria-label="Close photo"
               className="self-end mb-2 rounded-lg border-2 border-[#0b090e] bg-[#f9a8d4] px-3 py-1 text-xs font-extrabold text-[#16131a] hover:bg-[#fbcfe8] cursor-pointer"
             >
@@ -290,7 +338,7 @@ export default function App() {
               className="max-h-[70dvh] w-auto rounded-md border border-white/10 object-contain"
             />
             {activePhoto.caption && (
-              <p className="mt-3 text-center text-sm sm:text-base font-bold text-[#f3ece1]">
+              <p className="mt-3 font-hand text-2xl sm:text-3xl font-bold text-center text-[#f3ece1]">
                 {activePhoto.caption}
               </p>
             )}
